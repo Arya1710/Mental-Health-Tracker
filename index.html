@@ -1,0 +1,2419 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MindBloom — Your Mental Wellness Companion</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f0e8;
+    --bg2: #ede8df;
+    --surface: #ffffff;
+    --surface2: #faf7f2;
+    --border: #e0d9ce;
+    --text: #1a1510;
+    --text2: #6b5f4e;
+    --text3: #9e9080;
+    --accent: #c96a2e;
+    --accent2: #e8a87c;
+    --green: #4a8c6f;
+    --green2: #7ec4a4;
+    --blue: #3d6b9e;
+    --blue2: #7bafd4;
+    --purple: #7c5cbf;
+    --purple2: #b99fe0;
+    --red: #c94040;
+    --yellow: #d4a017;
+    --shadow: 0 4px 24px rgba(0,0,0,0.07);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+  [data-theme="dark"] {
+    --bg: #111008;
+    --bg2: #1a1810;
+    --surface: #231f14;
+    --surface2: #2c2718;
+    --border: #3a3420;
+    --text: #f0e8d8;
+    --text2: #b8a888;
+    --text3: #6e6248;
+    --accent: #e8854a;
+    --accent2: #c96a2e;
+    --green: #5aac86;
+    --green2: #3d7a5c;
+    --blue: #5a8fc4;
+    --blue2: #3d6b9e;
+    --purple: #9d7de0;
+    --purple2: #7c5cbf;
+    --shadow: 0 4px 24px rgba(0,0,0,0.3);
+    --shadow-lg: 0 8px 40px rgba(0,0,0,0.5);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    transition: background 0.3s, color 0.3s;
+    overflow-x: hidden;
+  }
+
+  /* ── AUTH SCREEN ── */
+  #auth-screen {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+  }
+  #auth-screen::before {
+    content: '';
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,106,46,0.15) 0%, transparent 70%);
+    top: -200px; right: -100px;
+  }
+  #auth-screen::after {
+    content: '';
+    position: absolute;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,140,111,0.12) 0%, transparent 70%);
+    bottom: -100px; left: -100px;
+  }
+  .auth-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 48px 40px;
+    width: 420px;
+    max-width: 90vw;
+    box-shadow: var(--shadow-lg);
+    position: relative;
+    z-index: 1;
+    animation: fadeUp 0.5s ease;
+  }
+  .auth-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 32px;
+  }
+  .auth-logo-icon {
+    width: 44px; height: 44px;
+    background: linear-gradient(135deg, var(--accent), var(--green));
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+  }
+  .auth-logo h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .auth-tabs {
+    display: flex;
+    gap: 4px;
+    background: var(--bg2);
+    border-radius: 10px;
+    padding: 4px;
+    margin-bottom: 28px;
+  }
+  .auth-tab {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .auth-tab.active {
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .form-group input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg2);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .form-group input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(201,106,46,0.12);
+  }
+  .btn-primary {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--accent), #b85a22);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
+    letter-spacing: 0.02em;
+    margin-top: 8px;
+  }
+  .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 4px 16px rgba(201,106,46,0.35); }
+  .btn-primary:active { transform: translateY(0); }
+
+  /* ── APP LAYOUT ── */
+  #app { display: none; min-height: 100vh; }
+  .app-layout {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  .sidebar-logo {
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 24px 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sidebar-logo-icon {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--green));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .sidebar-logo span {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-weight: 700;
+  }
+  .sidebar-section-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text3);
+    padding: 20px 24px 8px;
+  }
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 11px 24px;
+    cursor: pointer;
+    transition: all 0.15s;
+    border-radius: 0;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text2);
+    position: relative;
+    text-decoration: none;
+  }
+  .nav-item:hover { background: var(--bg2); color: var(--text); }
+  .nav-item.active {
+    color: var(--accent);
+    background: rgba(201,106,46,0.08);
+  }
+  .nav-item.active::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0; width: 3px;
+    background: var(--accent);
+    border-radius: 0 2px 2px 0;
+  }
+  .nav-icon { font-size: 18px; flex-shrink: 0; }
+  .sidebar-footer {
+    margin-top: auto;
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .user-info {
+    display: flex; align-items: center; gap: 10px;
+    padding: 8px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .user-info:hover { background: var(--bg2); }
+  .avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 600; color: white;
+    flex-shrink: 0;
+  }
+  .user-details { flex: 1; min-width: 0; }
+  .user-name { font-size: 14px; font-weight: 600; truncate: ellipsis; white-space: nowrap; overflow: hidden; }
+  .user-role { font-size: 11px; color: var(--text3); }
+  .sidebar-actions {
+    display: flex; gap: 8px;
+  }
+  .icon-btn {
+    display: flex; align-items: center; justify-content: center;
+    width: 34px; height: 34px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text2);
+    cursor: pointer;
+    font-size: 16px;
+    transition: all 0.15s;
+  }
+  .icon-btn:hover { background: var(--bg2); color: var(--text); }
+
+  /* ── MAIN CONTENT ── */
+  .main-content {
+    padding: 32px 36px;
+    overflow-y: auto;
+    max-height: 100vh;
+  }
+  .page { display: none; animation: fadeIn 0.3s ease; }
+  .page.active { display: block; }
+
+  .page-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .page-subtitle { font-size: 15px; color: var(--text2); margin-top: 4px; }
+
+  /* CARDS */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text3);
+    margin-bottom: 12px;
+  }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* ── DASHBOARD ── */
+  .welcome-card {
+    background: linear-gradient(135deg, #2d1e0f 0%, #1a3326 100%);
+    border: none;
+    border-radius: 20px;
+    padding: 32px;
+    color: white;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .welcome-card::before {
+    content: '🌱';
+    position: absolute;
+    right: 32px; top: 50%; transform: translateY(-50%);
+    font-size: 72px; opacity: 0.3;
+  }
+  .welcome-greeting { font-size: 15px; opacity: 0.7; margin-bottom: 6px; }
+  .welcome-name { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+  .welcome-quote { font-size: 14px; opacity: 0.65; max-width: 400px; line-height: 1.6; }
+  .streak-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 14px; font-weight: 600;
+    margin-top: 16px;
+  }
+
+  .stat-card { text-align: center; }
+  .stat-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 13px; color: var(--text2); }
+  .stat-change { font-size: 12px; color: var(--green); margin-top: 4px; }
+
+  .activity-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; flex-shrink: 0;
+  }
+  .activity-text { flex: 1; }
+  .activity-title { font-size: 14px; font-weight: 500; }
+  .activity-time { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .activity-mood { font-size: 22px; }
+
+  .wellness-score-ring {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(var(--green) 0% 72%, var(--border) 72%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 12px;
+    position: relative;
+  }
+  .wellness-score-inner {
+    width: 76px; height: 76px; border-radius: 50%;
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .wellness-score-num { font-family: 'Playfair Display',serif; font-size: 22px; font-weight: 700; color: var(--green); line-height:1; }
+  .wellness-score-label { font-size: 9px; color: var(--text3); text-transform: uppercase; }
+
+  /* ── MOOD TRACKER ── */
+  .mood-emoji-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .mood-btn {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    padding: 18px 8px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface2);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 13px;
+    color: var(--text2);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .mood-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .mood-btn.selected { border-color: var(--accent); background: rgba(201,106,46,0.08); color: var(--text); }
+  .mood-emoji { font-size: 32px; }
+
+  .journal-textarea {
+    width: 100%;
+    min-height: 120px;
+    padding: 14px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: var(--bg2);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    outline: none;
+    resize: vertical;
+    transition: border-color 0.2s;
+  }
+  .journal-textarea:focus { border-color: var(--accent); }
+
+  .mood-history-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .mood-history-row:last-child { border-bottom: none; }
+  .mood-history-emoji { font-size: 26px; }
+  .mood-history-info { flex: 1; }
+  .mood-history-label { font-size: 15px; font-weight: 500; }
+  .mood-history-date { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .mood-history-note { font-size: 13px; color: var(--text2); margin-top: 4px; font-style: italic; }
+
+  /* MOOD CALENDAR */
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 6px;
+    margin-top: 16px;
+  }
+  .cal-day-name { font-size: 11px; font-weight: 600; text-align: center; color: var(--text3); padding: 4px; text-transform: uppercase; }
+  .cal-day {
+    aspect-ratio: 1;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px;
+    cursor: pointer;
+    transition: all 0.15s;
+    position: relative;
+    background: var(--bg2);
+    color: var(--text2);
+  }
+  .cal-day:hover { transform: scale(1.1); }
+  .cal-day.has-mood { font-size: 16px; color: transparent; }
+  .cal-day.today { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* ── CHATBOT ── */
+  .chat-container {
+    display: flex; flex-direction: column;
+    height: calc(100vh - 180px);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+  .chat-header {
+    padding: 18px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 12px;
+    background: var(--surface2);
+  }
+  .bot-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .bot-info { flex: 1; }
+  .bot-name { font-weight: 600; font-size: 15px; }
+  .bot-status { font-size: 12px; color: var(--green); display: flex; align-items: center; gap: 4px; }
+  .status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
+  .chat-messages {
+    flex: 1; overflow-y: auto;
+    padding: 20px 24px;
+    display: flex; flex-direction: column; gap: 16px;
+  }
+  .message {
+    display: flex; gap: 10px; align-items: flex-end;
+    animation: fadeUp 0.25s ease;
+  }
+  .message.user { flex-direction: row-reverse; }
+  .msg-avatar {
+    width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0;
+    background: var(--bg2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px;
+  }
+  .message.user .msg-avatar {
+    background: linear-gradient(135deg, var(--accent), #b85a22);
+    color: white; font-size: 12px; font-weight: 600;
+  }
+  .msg-bubble {
+    max-width: 68%;
+    padding: 12px 16px;
+    border-radius: 18px;
+    font-size: 14px; line-height: 1.6;
+    position: relative;
+  }
+  .message.bot .msg-bubble {
+    background: var(--bg2);
+    color: var(--text);
+    border-bottom-left-radius: 4px;
+  }
+  .message.user .msg-bubble {
+    background: linear-gradient(135deg, var(--accent), #b85a22);
+    color: white;
+    border-bottom-right-radius: 4px;
+  }
+  .msg-time { font-size: 11px; color: var(--text3); margin-top: 4px; }
+  .message.user .msg-time { text-align: right; }
+  .typing-indicator span {
+    display: inline-block;
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--text3);
+    animation: typing 1.2s infinite;
+    margin: 0 2px;
+  }
+  .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes typing { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+  .chat-input-area {
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+    display: flex; gap: 10px; align-items: flex-end;
+    background: var(--surface);
+  }
+  .chat-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: var(--bg2);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    outline: none;
+    resize: none;
+    max-height: 100px;
+    line-height: 1.5;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--accent); }
+  .send-btn {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #b85a22);
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.15s, box-shadow 0.15s;
+    flex-shrink: 0;
+  }
+  .send-btn:hover { transform: scale(1.08); box-shadow: 0 4px 12px rgba(201,106,46,0.4); }
+
+  /* ── ACTIVITIES ── */
+  .activity-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .activity-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); border-color: var(--accent2); }
+  .activity-card-icon { font-size: 40px; margin-bottom: 12px; }
+  .activity-card-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .activity-card-desc { font-size: 13px; color: var(--text2); line-height: 1.5; }
+
+  /* MEDITATION TIMER */
+  .timer-display {
+    text-align: center; padding: 32px;
+  }
+  .timer-ring {
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: conic-gradient(var(--green) 0%, var(--border) 0%);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 24px;
+    position: relative;
+    transition: background 0.5s;
+  }
+  .timer-inner {
+    width: 146px; height: 146px; border-radius: 50%;
+    background: var(--surface);
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+  .timer-time {
+    font-family: 'DM Mono', monospace;
+    font-size: 36px; font-weight: 500;
+    color: var(--text);
+  }
+  .timer-label { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .timer-controls { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+  .btn-outline {
+    padding: 10px 24px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-outline:hover { background: var(--bg2); border-color: var(--accent); color: var(--accent); }
+  .btn-success {
+    padding: 10px 24px;
+    border: none;
+    border-radius: var(--radius-sm);
+    background: var(--green);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-success:hover { opacity: 0.9; transform: translateY(-1px); }
+  .duration-btns { display: flex; gap: 8px; justify-content: center; margin-bottom: 20px; flex-wrap: wrap; }
+  .dur-btn {
+    padding: 8px 18px;
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    background: transparent;
+    color: var(--text2);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px; font-weight: 500;
+    cursor: pointer; transition: all 0.15s;
+  }
+  .dur-btn.active, .dur-btn:hover { border-color: var(--green); color: var(--green); background: rgba(74,140,111,0.08); }
+
+  /* BREATHING */
+  .breath-circle {
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74,140,111,0.3) 0%, rgba(74,140,111,0.05) 100%);
+    border: 3px solid var(--green);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    transition: transform 4s ease-in-out;
+    font-size: 48px;
+  }
+  .breath-circle.inhale { transform: scale(1.4); }
+  .breath-circle.exhale { transform: scale(0.85); }
+  .breath-instruction { font-size: 18px; font-weight: 600; text-align: center; color: var(--green); }
+  .breath-count { font-family: 'DM Mono', monospace; font-size: 14px; color: var(--text3); text-align: center; margin-top: 6px; }
+
+  /* AFFIRMATIONS */
+  .affirmation-card {
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    color: white;
+    border-radius: 20px;
+    padding: 40px 32px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .affirmation-card::before {
+    content: '✨'; font-size: 80px; opacity: 0.15;
+    position: absolute; right: -10px; top: -10px;
+  }
+  .affirmation-text { font-family: 'Playfair Display', serif; font-size: 22px; line-height: 1.5; font-style: italic; margin-bottom: 20px; }
+  .affirmation-author { font-size: 13px; opacity: 0.7; }
+
+  /* GRATITUDE */
+  .gratitude-entries { display: flex; flex-direction: column; gap: 12px; margin-top: 16px; }
+  .gratitude-entry {
+    display: flex; align-items: flex-start; gap: 12px;
+    background: var(--bg2); border-radius: var(--radius-sm);
+    padding: 14px 16px;
+  }
+  .gratitude-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    background: rgba(201,106,46,0.15); color: var(--accent);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 600; flex-shrink: 0;
+  }
+  .gratitude-input {
+    flex: 1; border: none; background: transparent;
+    color: var(--text); font-family: 'DM Sans', sans-serif;
+    font-size: 14px; outline: none; line-height: 1.5;
+  }
+  .gratitude-input::placeholder { color: var(--text3); }
+
+  /* ── ANALYTICS ── */
+  .chart-bar-container { display: flex; align-items: flex-end; gap: 8px; height: 140px; margin: 16px 0 8px; }
+  .chart-bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; }
+  .chart-bar {
+    width: 100%; border-radius: 6px 6px 0 0;
+    transition: height 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer; position: relative;
+  }
+  .chart-bar:hover { opacity: 0.85; }
+  .chart-bar-label { font-size: 11px; color: var(--text3); }
+  .chart-bar-val { font-size: 12px; font-weight: 600; color: var(--text2); }
+
+  .mood-freq-item { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); }
+  .mood-freq-item:last-child { border-bottom: none; }
+  .mood-freq-emoji { font-size: 22px; flex-shrink: 0; }
+  .mood-freq-info { flex: 1; }
+  .mood-freq-name { font-size: 14px; font-weight: 500; }
+  .mood-freq-bar-bg { height: 6px; background: var(--border); border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .mood-freq-bar { height: 100%; border-radius: 3px; transition: width 1s ease; }
+  .mood-freq-count { font-size: 13px; font-weight: 600; color: var(--text2); }
+
+  /* ── EMERGENCY ── */
+  .helpline-card {
+    display: flex; align-items: center; gap: 16px;
+    padding: 18px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.2s;
+  }
+  .helpline-card:hover { border-color: var(--accent); transform: translateX(3px); }
+  .helpline-icon {
+    width: 46px; height: 46px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .helpline-info { flex: 1; }
+  .helpline-name { font-size: 15px; font-weight: 600; margin-bottom: 2px; }
+  .helpline-desc { font-size: 12px; color: var(--text2); }
+  .helpline-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 18px; font-weight: 600;
+    color: var(--accent);
+  }
+  .call-btn {
+    padding: 8px 16px;
+    background: var(--green);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 6px;
+    text-decoration: none;
+  }
+  .call-btn:hover { opacity: 0.9; transform: scale(1.03); }
+  .emergency-btn {
+    background: linear-gradient(135deg, var(--red), #a03030);
+    color: white;
+    border: none;
+    border-radius: var(--radius);
+    padding: 18px 24px;
+    font-size: 16px; font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    text-align: center;
+    letter-spacing: 0.03em;
+    transition: all 0.15s;
+    margin-bottom: 24px;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .emergency-btn:hover { opacity: 0.9; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(201,64,64,0.3); }
+
+  .contact-item {
+    display: flex; align-items: center; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid var(--border);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .contact-avatar {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--blue), var(--purple));
+    color: white; font-size: 16px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .contact-info { flex: 1; }
+  .contact-name { font-size: 14px; font-weight: 600; }
+  .contact-phone { font-size: 13px; color: var(--text2); font-family: 'DM Mono', monospace; }
+  .delete-btn {
+    background: none; border: none;
+    color: var(--text3); font-size: 18px;
+    cursor: pointer; padding: 4px 8px;
+    transition: color 0.15s;
+    border-radius: 6px;
+  }
+  .delete-btn:hover { color: var(--red); background: rgba(201,64,64,0.08); }
+
+  /* ── PROFILE ── */
+  .profile-header {
+    display: flex; align-items: center; gap: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+    margin-bottom: 20px;
+  }
+  .profile-avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--purple), var(--blue));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 28px; color: white; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .profile-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; }
+  .profile-email { font-size: 14px; color: var(--text2); margin-top: 3px; }
+  .profile-joined { font-size: 13px; color: var(--text3); margin-top: 3px; }
+
+  .setting-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  .setting-row:last-child { border-bottom: none; }
+  .setting-label { font-size: 14px; font-weight: 500; }
+  .setting-desc { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .toggle {
+    width: 44px; height: 24px; background: var(--border);
+    border-radius: 12px; cursor: pointer; position: relative;
+    transition: background 0.25s;
+    border: none; flex-shrink: 0;
+  }
+  .toggle::after {
+    content: ''; width: 18px; height: 18px; border-radius: 50%;
+    background: white; position: absolute; top: 3px; left: 3px;
+    transition: transform 0.25s; box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+  }
+  .toggle.on { background: var(--green); }
+  .toggle.on::after { transform: translateX(20px); }
+
+  /* INSIGHT AI */
+  .insight-card {
+    background: linear-gradient(135deg, rgba(124,92,191,0.12), rgba(61,107,158,0.12));
+    border: 1px solid rgba(124,92,191,0.3);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative; overflow: hidden;
+  }
+  .insight-card::before { content: '🤖'; position: absolute; right: 16px; top: 16px; font-size: 24px; opacity: 0.4; }
+  .insight-title { font-size: 13px; font-weight: 600; color: var(--purple); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 8px; }
+  .insight-text { font-size: 14px; line-height: 1.7; color: var(--text); }
+
+  /* MODALS */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.5); backdrop-filter: blur(4px);
+    display: none; align-items: center; justify-content: center;
+    z-index: 1000; animation: fadeIn 0.2s ease;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    width: 440px; max-width: 90vw;
+    box-shadow: var(--shadow-lg);
+    animation: fadeUp 0.3s ease;
+  }
+  .modal-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .modal-sub { font-size: 14px; color: var(--text2); margin-bottom: 24px; }
+  .modal-actions { display: flex; gap: 10px; margin-top: 24px; justify-content: flex-end; }
+  .btn-sm {
+    padding: 10px 20px; border-radius: var(--radius-sm);
+    font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: all 0.15s;
+  }
+  .btn-cancel { background: var(--bg2); border: 1px solid var(--border); color: var(--text); }
+  .btn-cancel:hover { background: var(--border); }
+  .btn-confirm { background: var(--accent); border: none; color: white; }
+  .btn-confirm:hover { opacity: 0.9; }
+  .btn-danger { background: var(--red); border: none; color: white; }
+
+  /* TOAST */
+  .toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 2000; display: flex; flex-direction: column; gap: 10px; }
+  .toast {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 18px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: var(--shadow-lg);
+    animation: slideIn 0.3s ease;
+    font-size: 14px; max-width: 320px;
+  }
+  @keyframes slideIn { from { transform: translateX(120%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  @keyframes fadeUp { from { transform: translateY(16px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  /* MISC */
+  .divider { height: 1px; background: var(--border); margin: 20px 0; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 20px;
+    font-size: 12px; font-weight: 500;
+    background: var(--bg2); color: var(--text2);
+  }
+  .tag.green { background: rgba(74,140,111,0.12); color: var(--green); }
+  .tag.purple { background: rgba(124,92,191,0.12); color: var(--purple); }
+  .tag.orange { background: rgba(201,106,46,0.12); color: var(--accent); }
+  .section-gap { margin-top: 24px; }
+  .empty-state { text-align: center; padding: 40px 20px; color: var(--text3); }
+  .empty-icon { font-size: 48px; margin-bottom: 12px; }
+  .empty-text { font-size: 15px; }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+  @media (max-width: 768px) {
+    .app-layout { grid-template-columns: 1fr; }
+    .sidebar { display: none; }
+    .main-content { padding: 20px 16px; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════ AUTH SCREEN ════════════════════ -->
+<div id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">
+      <div class="auth-logo-icon">🌱</div>
+      <h1>MindBloom</h1>
+    </div>
+    <p style="font-size:14px;color:var(--text2);margin-bottom:24px;line-height:1.5;">Your personal mental wellness companion. Track moods, find peace, grow daily.</p>
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchAuthTab('login')">Sign In</button>
+      <button class="auth-tab" onclick="switchAuthTab('register')">Create Account</button>
+    </div>
+    <!-- LOGIN -->
+    <div id="login-form">
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="login-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••">
+      </div>
+      <button class="btn-primary" onclick="handleLogin()">Sign In →</button>
+    </div>
+    <!-- REGISTER -->
+    <div id="register-form" style="display:none;">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="reg-name" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="reg-email" placeholder="you@example.com">
+      </div>
+      <div class="form-group">
+  <label>Password</label>
+
+  <input
+    type="password"
+    id="reg-password"
+    placeholder="Create a password"
+    oninput="checkPasswordStrength()">
+
+  <div id="password-strength"
+       style="margin-top:8px;font-size:13px;font-weight:600;">
+    Password Strength:
+    <span id="strength-text">-</span>
+  </div>
+</div>
+      <button class="btn-primary" onclick="handleRegister()">Create Account →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════ MAIN APP ════════════════════ -->
+<div id="app">
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">
+        <div class="sidebar-logo-icon">🌱</div>
+        <span>MindBloom</span>
+      </div>
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item active" onclick="navigate('dashboard')" data-page="dashboard">
+        <span class="nav-icon">🏠</span> Dashboard
+      </a>
+      <a class="nav-item" onclick="navigate('mood')" data-page="mood">
+        <span class="nav-icon">😊</span> Mood Tracker
+      </a>
+      <a class="nav-item" onclick="navigate('chat')" data-page="chat">
+        <span class="nav-icon">💬</span> AI Chatbot
+      </a>
+      <div class="sidebar-section-label">Wellness</div>
+      <a class="nav-item" onclick="navigate('activities')" data-page="activities">
+        <span class="nav-icon">🧘</span> Activities
+      </a>
+      <a class="nav-item" onclick="navigate('analytics')" data-page="analytics">
+        <span class="nav-icon">📊</span> Analytics
+      </a>
+      <a class="nav-item" onclick="navigate('emergency')" data-page="emergency">
+        <span class="nav-icon">🆘</span> Emergency
+      </a>
+      <div class="sidebar-section-label">You</div>
+      <a class="nav-item" onclick="navigate('profile')" data-page="profile">
+        <span class="nav-icon">👤</span> Profile
+      </a>
+      <div class="sidebar-footer">
+        <div class="user-info" onclick="navigate('profile')">
+          <div class="avatar" id="sidebar-avatar">U</div>
+          <div class="user-details">
+            <div class="user-name" id="sidebar-name">User</div>
+            <div class="user-role">Wellness Member</div>
+          </div>
+        </div>
+        <div class="sidebar-actions">
+          <button class="icon-btn" title="Toggle Dark Mode" onclick="toggleDarkMode()">🌙</button>
+          <button class="icon-btn" title="Export PDF" onclick="exportPDF()">📄</button>
+          <button class="icon-btn" title="Logout" onclick="handleLogout()">🚪</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="page active" id="page-dashboard">
+        <div class="welcome-card">
+          <div class="welcome-greeting">Good day,</div>
+          <div class="welcome-name" id="welcome-name">Friend 🌿</div>
+          <div class="welcome-quote">"Every day is a new beginning. Take a deep breath and start again."</div>
+          <div class="streak-badge" id="streak-badge">🔥 <span id="streak-count">0</span> day streak</div>
+        </div>
+        <div class="grid-4" style="margin-bottom:24px;">
+          <div class="card stat-card">
+            <div class="stat-value" id="dash-moods">0</div>
+            <div class="stat-label">Moods Logged</div>
+            <div class="stat-change">↑ Keep going!</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value" id="dash-streak">0</div>
+            <div class="stat-label">Day Streak 🔥</div>
+            <div class="stat-change">Stay consistent</div>
+          </div>
+          <div class="card stat-card">
+            <div class="stat-value" id="dash-chats">0</div>
+            <div class="stat-label">AI Chats</div>
+            <div class="stat-change">Reflect more</div>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center;">
+            <div class="wellness-score-ring" id="wellness-ring">
+              <div class="wellness-score-inner">
+                <div class="wellness-score-num" id="wellness-score">--</div>
+                <div class="wellness-score-label">Score</div>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--text3);text-align:center;">Weekly Wellness</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Mood Summary</div>
+            <div id="mood-summary-content">
+              <div class="empty-state" style="padding:20px 0;">
+                <div class="empty-icon">😶</div>
+                <div class="empty-text" style="font-size:13px;">No moods yet. <a onclick="navigate('mood')" style="color:var(--accent);cursor:pointer;">Log one!</a></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Recent Activity</div>
+            <div id="recent-activity-list">
+              <div class="empty-state" style="padding:20px 0;">
+                <div class="empty-icon">📋</div>
+                <div class="empty-text" style="font-size:13px;">Nothing yet — start your journey!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="section-gap">
+          <div class="insight-card" id="ai-insight-card">
+            <div class="insight-title">✨ Gemini Mood Insight</div>
+            <div class="insight-text" id="ai-insight-text">Your AI insight will appear here after you log some moods. Connect your Gemini API to enable this feature.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MOOD TRACKER ── -->
+      <div class="page" id="page-mood">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Mood Tracker</div>
+            <div class="page-subtitle">How are you feeling right now?</div>
+          </div>
+          <span class="tag orange" id="today-date"></span>
+        </div>
+        <div class="card" style="margin-bottom:20px;">
+          <div class="card-title">Select Your Mood</div>
+          <div class="mood-emoji-grid">
+            <button class="mood-btn" onclick="selectMood('Amazing','😄')" data-mood="Amazing">
+              <span class="mood-emoji">😄</span> Amazing
+            </button>
+            <button class="mood-btn" onclick="selectMood('Happy','😊')" data-mood="Happy">
+              <span class="mood-emoji">😊</span> Happy
+            </button>
+            <button class="mood-btn" onclick="selectMood('Okay','😐')" data-mood="Okay">
+              <span class="mood-emoji">😐</span> Okay
+            </button>
+            <button class="mood-btn" onclick="selectMood('Sad','😢')" data-mood="Sad">
+              <span class="mood-emoji">😢</span> Sad
+            </button>
+            <button class="mood-btn" onclick="selectMood('Anxious','😰')" data-mood="Anxious">
+              <span class="mood-emoji">😰</span> Anxious
+            </button>
+            <button class="mood-btn" onclick="selectMood('Angry','😠')" data-mood="Angry">
+              <span class="mood-emoji">😠</span> Angry
+            </button>
+            <button class="mood-btn" onclick="selectMood('Tired','😴')" data-mood="Tired">
+              <span class="mood-emoji">😴</span> Tired
+            </button>
+            <button class="mood-btn" onclick="selectMood('Excited','🤩')" data-mood="Excited">
+              <span class="mood-emoji">🤩</span> Excited
+            </button>
+            <button class="mood-btn" onclick="selectMood('Calm','😌')" data-mood="Calm">
+              <span class="mood-emoji">😌</span> Calm
+            </button>
+            <button class="mood-btn" onclick="selectMood('Grateful','🥰')" data-mood="Grateful">
+              <span class="mood-emoji">🥰</span> Grateful
+            </button>
+          </div>
+          <div style="margin-top:8px;">
+            <div class="card-title">Journal Note <span style="font-size:11px;font-weight:400;text-transform:none;color:var(--text3)">(optional)</span></div>
+            <textarea class="journal-textarea" id="mood-note" placeholder="What's on your mind? A few words about your day..."></textarea>
+          </div>
+          <div style="display:flex;gap:12px;margin-top:16px;align-items:center;">
+            <button class="btn-primary" style="flex:1;" onclick="logMood()">Log Mood</button>
+            <span id="selected-mood-display" style="font-size:28px;min-width:40px;text-align:center;">—</span>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Mood History</div>
+            <div id="mood-history-list">
+              <div class="empty-state" style="padding:20px 0;">
+                <div class="empty-icon">📝</div>
+                <div class="empty-text" style="font-size:13px;">No entries yet</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Mood Calendar 📅</div>
+            <div id="mood-calendar"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── AI CHATBOT ── -->
+      <div class="page" id="page-chat">
+        <div class="page-header">
+          <div>
+            <div class="page-title">AI Companion</div>
+            <div class="page-subtitle">Powered by Gemini — always here to listen</div>
+          </div>
+          <button class="btn-outline" onclick="clearChat()" style="font-size:13px;padding:8px 16px;">Clear Chat 🗑️</button>
+        </div>
+        <div class="chat-container">
+          <div class="chat-header">
+            <div class="bot-avatar">🤖</div>
+            <div class="bot-info">
+              <div class="bot-name">Bloom AI</div>
+              <div class="bot-status"><div class="status-dot"></div> Online</div>
+            </div>
+            <span class="tag green" style="font-size:11px;">Gemini</span>
+          </div>
+          <div class="chat-messages" id="chat-messages">
+            <div class="message bot">
+              <div class="msg-avatar">🤖</div>
+              <div>
+                <div class="msg-bubble">Hi there 🌱 I'm Bloom, your wellness companion. How are you feeling today? I'm here to listen, support, and guide you.</div>
+                <div class="msg-time">Now</div>
+              </div>
+            </div>
+          </div>
+          <div class="chat-input-area">
+            <textarea class="chat-input" id="chat-input" placeholder="Share what's on your mind..." rows="1" onkeydown="chatKeydown(event)" oninput="autoResize(this)"></textarea>
+            <button class="send-btn" onclick="sendMessage()">➤</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ACTIVITIES ── -->
+      <div class="page" id="page-activities">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Activities</div>
+            <div class="page-subtitle">Mindful exercises for your wellbeing</div>
+          </div>
+        </div>
+        <div class="grid-4" style="margin-bottom:28px;">
+          <div class="activity-card" onclick="openActivity('meditation')">
+            <div class="activity-card-icon">🧘</div>
+            <div class="activity-card-title">Meditation</div>
+            <div class="activity-card-desc">Guided timer for mindful sessions</div>
+          </div>
+          <div class="activity-card" onclick="openActivity('breathing')">
+            <div class="activity-card-icon">🌬️</div>
+            <div class="activity-card-title">Breathing</div>
+            <div class="activity-card-desc">4-7-8 and box breathing exercises</div>
+          </div>
+          <div class="activity-card" onclick="openActivity('affirmations')">
+            <div class="activity-card-icon">✨</div>
+            <div class="activity-card-title">Affirmations</div>
+            <div class="activity-card-desc">Daily positive affirmations</div>
+          </div>
+          <div class="activity-card" onclick="openActivity('gratitude')">
+            <div class="activity-card-icon">🙏</div>
+            <div class="activity-card-title">Gratitude</div>
+            <div class="activity-card-desc">Daily gratitude journaling</div>
+          </div>
+        </div>
+
+        <!-- Meditation -->
+        <div id="activity-meditation" class="card" style="display:none;margin-bottom:20px;">
+          <div class="card-title">🧘 Meditation Timer</div>
+          <div class="timer-display">
+            <div class="duration-btns">
+              <button class="dur-btn active" onclick="setDuration(5,this)">5 min</button>
+              <button class="dur-btn" onclick="setDuration(10,this)">10 min</button>
+              <button class="dur-btn" onclick="setDuration(15,this)">15 min</button>
+              <button class="dur-btn" onclick="setDuration(20,this)">20 min</button>
+            </div>
+            <div class="timer-ring" id="timer-ring">
+              <div class="timer-inner">
+                <div class="timer-time" id="timer-display">05:00</div>
+                <div class="timer-label" id="timer-status">Ready</div>
+              </div>
+            </div>
+            <div class="timer-controls">
+              <button class="btn-success" onclick="startTimer()">▶ Start</button>
+              <button class="btn-outline" onclick="pauseTimer()">⏸ Pause</button>
+              <button class="btn-outline" onclick="resetTimer()">↺ Reset</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Breathing -->
+        <div id="activity-breathing" class="card" style="display:none;margin-bottom:20px;">
+          <div class="card-title">🌬️ Breathing Exercise</div>
+          <div style="text-align:center;padding:24px 0;">
+            <div class="breath-circle" id="breath-circle">🫧</div>
+            <div class="breath-instruction" id="breath-instruction">Press Start to begin</div>
+            <div class="breath-count" id="breath-count">Cycle 0 / 5</div>
+            <div style="margin-top:20px;display:flex;gap:10px;justify-content:center;">
+              <button class="btn-success" onclick="startBreathing()">▶ Start 4-7-8</button>
+              <button class="btn-outline" onclick="stopBreathing()">◼ Stop</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Affirmations -->
+        <div id="activity-affirmations" style="display:none;margin-bottom:20px;">
+          <div class="affirmation-card">
+            <div class="affirmation-text" id="affirmation-text">"I am worthy of love, peace, and all good things."</div>
+            <div class="affirmation-author">Daily Affirmation</div>
+            <button onclick="nextAffirmation()" style="margin-top:20px;background:rgba(255,255,255,0.2);border:1px solid rgba(255,255,255,0.4);color:white;padding:10px 24px;border-radius:20px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:14px;">Next Affirmation ✨</button>
+          </div>
+        </div>
+
+        <!-- Gratitude Journal -->
+        <div id="activity-gratitude" class="card" style="display:none;">
+          <div class="card-title">🙏 Gratitude Journal</div>
+          <p style="font-size:14px;color:var(--text2);margin-bottom:4px;">Name three things you're grateful for today:</p>
+          <div class="gratitude-entries">
+            <div class="gratitude-entry">
+              <div class="gratitude-num">1</div>
+              <input class="gratitude-input" id="g1" placeholder="I'm grateful for...">
+            </div>
+            <div class="gratitude-entry">
+              <div class="gratitude-num">2</div>
+              <input class="gratitude-input" id="g2" placeholder="I'm grateful for...">
+            </div>
+            <div class="gratitude-entry">
+              <div class="gratitude-num">3</div>
+              <input class="gratitude-input" id="g3" placeholder="I'm grateful for...">
+            </div>
+          </div>
+          <button class="btn-primary" style="margin-top:16px;" onclick="saveGratitude()">Save Entry 🙏</button>
+        </div>
+      </div>
+
+      <!-- ── ANALYTICS ── -->
+      <div class="page" id="page-analytics">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Analytics</div>
+            <div class="page-subtitle">Your emotional patterns at a glance</div>
+          </div>
+          <span class="tag green">Last 7 days</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:24px;">
+          <div class="card">
+            <div class="card-title">Mood Frequency</div>
+            <div id="mood-frequency-chart">
+              <div class="empty-state" style="padding:20px 0;">
+                <div class="empty-icon">📊</div>
+                <div class="empty-text" style="font-size:13px;">Log moods to see patterns</div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Weekly Trends</div>
+            <div id="weekly-trends-chart">
+              <div class="chart-bar-container" id="bar-chart-container">
+                <div class="chart-bar-wrap" style="justify-content:flex-end;"><div class="chart-bar-val">—</div><div class="chart-bar" style="height:0%;background:var(--border);min-height:10px;"></div><div class="chart-bar-label">Mon</div></div>
+                <div class="chart-bar-wrap" style="justify-content:flex-end;"><div class="chart-bar-val">—</div><div class="chart-bar" style="height:0%;background:var(--border);min-height:10px;"></div><div class="chart-bar-label">Tue</div></div>
+                <div class="chart-bar-wrap" style="justify-content:flex-end;"><div class="chart-bar-val">—</div><div class="chart-bar" style="height:0%;background:var(--border);min-height:10px;"></div><div class="chart-bar-label">Wed</div></div>
+                <div class="chart-bar-wrap" style="justify-content:flex-end;"><div class="chart-bar-val">—</div><div class="chart-bar" style="height:0%;background:var(--border);min-height:10px;"></div><div class="chart-bar-label">Thu</div></div>
+                <div class="chart-bar-wrap" style="justify-content:flex-end;"><div class="chart-bar-val">—</div><div class="chart-bar" style="height:0%;background:var(--border);min-height:10px;"></div><div class="chart-bar-label">Fri</div></div>
+                <div class="chart-bar-wrap" style="justify-content:flex-end;"><div class="chart-bar-val">—</div><div class="chart-bar" style="height:0%;background:var(--border);min-height:10px;"></div><div class="chart-bar-label">Sat</div></div>
+                <div class="chart-bar-wrap" style="justify-content:flex-end;"><div class="chart-bar-val">—</div><div class="chart-bar" style="height:0%;background:var(--border);min-height:10px;"></div><div class="chart-bar-label">Sun</div></div>
+              </div>
+              <p style="font-size:12px;color:var(--text3);text-align:center;">Mood score per day (1-5)</p>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Mood Score Overview</div>
+          <div id="analytics-summary" style="color:var(--text2);font-size:14px;line-height:1.8;">
+            Log more moods to generate analytics insights here.
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EMERGENCY ── -->
+      <div class="page" id="page-emergency">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Emergency Support</div>
+            <div class="page-subtitle">You are not alone. Help is always available.</div>
+          </div>
+        </div>
+        <a href="tel:112" class="emergency-btn">
+          🆘 Call Emergency — 112
+        </a>
+        <div class="card" style="margin-bottom:24px;">
+          <div class="card-title">Indian Mental Health Helplines</div>
+          <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px;">
+            <div class="helpline-card">
+              <div class="helpline-icon" style="background:rgba(74,140,111,0.15);">🧠</div>
+              <div class="helpline-info">
+                <div class="helpline-name">Tele-MANAS</div>
+                <div class="helpline-desc">National Mental Health Helpline — 24/7</div>
+              </div>
+              <div>
+                <div class="helpline-number">14416</div>
+                <a href="tel:14416" class="call-btn" style="margin-top:6px;font-size:11px;">📞 Call</a>
+              </div>
+            </div>
+            <div class="helpline-card">
+              <div class="helpline-icon" style="background:rgba(61,107,158,0.15);">🚑</div>
+              <div class="helpline-info">
+                <div class="helpline-name">Ambulance</div>
+                <div class="helpline-desc">Medical Emergency — 24/7</div>
+              </div>
+              <div>
+                <div class="helpline-number">108</div>
+                <a href="tel:108" class="call-btn" style="margin-top:6px;font-size:11px;">📞 Call</a>
+              </div>
+            </div>
+            <div class="helpline-card">
+              <div class="helpline-icon" style="background:rgba(201,64,64,0.15);">👩</div>
+              <div class="helpline-info">
+                <div class="helpline-name">Women Helpline</div>
+                <div class="helpline-desc">Women in Distress — 24/7</div>
+              </div>
+              <div>
+                <div class="helpline-number">181</div>
+                <a href="tel:181" class="call-btn" style="margin-top:6px;font-size:11px;">📞 Call</a>
+              </div>
+            </div>
+            <div class="helpline-card">
+              <div class="helpline-icon" style="background:rgba(212,160,23,0.15);">🧒</div>
+              <div class="helpline-info">
+                <div class="helpline-name">Childline</div>
+                <div class="helpline-desc">Children in Need — 24/7</div>
+              </div>
+              <div>
+                <div class="helpline-number">1098</div>
+                <a href="tel:1098" class="call-btn" style="margin-top:6px;font-size:11px;">📞 Call</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title" style="display:flex;align-items:center;justify-content:space-between;">
+            Trusted Contacts
+            <button onclick="openAddContact()" style="background:var(--accent);border:none;color:white;padding:6px 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;">+ Add</button>
+          </div>
+          <div id="contacts-list">
+            <div class="empty-state" style="padding:20px 0;">
+              <div class="empty-icon">👥</div>
+              <div class="empty-text" style="font-size:13px;">No contacts added yet</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PROFILE ── -->
+      <div class="page" id="page-profile">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Profile</div>
+            <div class="page-subtitle">Your personal settings and preferences</div>
+          </div>
+        </div>
+        <div class="profile-header">
+          <div class="profile-avatar" id="profile-avatar">U</div>
+          <div>
+            <div class="profile-name" id="profile-name">User</div>
+            <div class="profile-email" id="profile-email">user@example.com</div>
+            <div class="profile-joined">Member since May 2026</div>
+            <div style="display:flex;gap:8px;margin-top:8px;">
+              <span class="tag green">🔥 Active Streak</span>
+              <span class="tag purple">🌱 Wellness Member</span>
+            </div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-title">Account Settings</div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Display Name</div>
+                <div class="setting-desc">Shown in app and reports</div>
+              </div>
+              <input id="profile-name-input" style="border:1px solid var(--border);border-radius:8px;padding:7px 12px;background:var(--bg2);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;outline:none;width:130px;" placeholder="Your name" onchange="updateProfileName(this.value)">
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Dark Mode</div>
+                <div class="setting-desc">Switch between light and dark</div>
+              </div>
+              <button class="toggle" id="dark-toggle" onclick="toggleDarkMode()"></button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div class="setting-label">Notifications</div>
+                <div class="setting-desc">Daily mood reminders</div>
+              </div>
+              <button class="toggle" id="notif-toggle" onclick="this.classList.toggle('on')"></button>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">Stats Summary</div>
+            <div class="setting-row">
+              <div class="setting-label">Total Moods Logged</div>
+              <span class="tag orange" id="prof-moods">0</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">Current Streak</div>
+              <span class="tag green" id="prof-streak">0 days 🔥</span>
+            </div>
+            <div class="setting-row">
+              <div class="setting-label">Chats</div>
+              <span class="tag purple" id="prof-chats">0</span>
+            </div>
+            <div class="divider"></div>
+            <button onclick="handleLogout()" style="width:100%;padding:11px;background:none;border:1.5px solid var(--red);color:var(--red);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.15s;" onmouseover="this.style.background='rgba(201,64,64,0.08)'" onmouseout="this.style.background='none'">Sign Out</button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ── MODALS ── -->
+<div class="modal-overlay" id="add-contact-modal">
+  <div class="modal">
+    <div class="modal-title">Add Emergency Contact</div>
+    <div class="modal-sub">This person will be listed for quick access during emergencies.</div>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="contact-name-input" placeholder="e.g. Rahul Sharma">
+    </div>
+    <div class="form-group">
+      <label>Phone Number</label>
+      <input type="tel" id="contact-phone-input" placeholder="+91 98765 43210">
+    </div>
+    <div class="modal-actions">
+      <button class="btn-sm btn-cancel" onclick="closeModal('add-contact-modal')">Cancel</button>
+      <button class="btn-sm btn-confirm" onclick="addContact()">Add Contact</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST CONTAINER -->
+<div class="toast-container" id="toast-container"></div>
+
+<script>
+// ════════════════════════════════════
+//  STATE
+// ════════════════════════════════════
+let state = {
+  user: null,
+  moods: [],       // { id, mood, emoji, note, date, score }
+  contacts: [],    // { id, name, phone }
+  chatHistory: [], // { role, text, time }
+  streak: 0,
+  chatCount: 0,
+  darkMode: false,
+};
+
+const MOOD_SCORES = { Amazing:5, Happy:4, Excited:4, Calm:4, Grateful:4, Okay:3, Tired:2, Sad:2, Anxious:2, Angry:1 };
+const MOOD_COLORS = { Amazing:'var(--green)', Happy:'var(--green)', Excited:'#e8a020', Calm:'var(--blue)', Grateful:'var(--purple)', Okay:'var(--yellow)', Tired:'var(--text3)', Sad:'var(--blue)', Anxious:'#d08020', Angry:'var(--red)' };
+
+const AFFIRMATIONS = [
+  "I am worthy of love, peace, and all good things.",
+  "I have the strength to face whatever comes my way.",
+  "I choose joy and gratitude every single day.",
+  "I am growing and evolving into my best self.",
+  "My mind is calm, my heart is open, my spirit is free.",
+  "I deserve kindness — especially from myself.",
+  "I trust the journey, even when I don't understand the path.",
+  "Today I choose to be present and at peace.",
+  "I am enough, exactly as I am right now.",
+  "My feelings are valid and I honor them with compassion.",
+];
+let affirmIdx = 0;
+
+// Timer
+let timerDuration = 5 * 60;
+let timerRemaining = timerDuration;
+let timerInterval = null;
+let timerRunning = false;
+
+// Breathing
+let breathInterval = null;
+let breathCycle = 0;
+const BREATH_CYCLES = 5;
+
+// ════════════════════════════════════
+//  AUTH
+// ════════════════════════════════════
+function switchAuthTab(tab) {
+  document.querySelectorAll('.auth-tab').forEach((t,i) => t.classList.toggle('active', (i===0&&tab==='login')||(i===1&&tab==='register')));
+  document.getElementById('login-form').style.display = tab==='login' ? '' : 'none';
+  document.getElementById('register-form').style.display = tab==='register' ? '' : 'none';
+}
+
+function checkPasswordStrength() {
+    const password = document.getElementById("reg-password").value;
+    const strengthText = document.getElementById("strength-text");
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+    if (/[A-Z]/.test(password)) score++;
+    if (/[a-z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    if (password.length === 0) {
+        strengthText.textContent = "-";
+        strengthText.style.color = "";
+    } else if (score <= 2) {
+        strengthText.textContent = "Weak";
+        strengthText.style.color = "red";
+    } else if (score <= 4) {
+        strengthText.textContent = "Moderate";
+        strengthText.style.color = "orange";
+    } else {
+        strengthText.textContent = "Strong";
+        strengthText.style.color = "green";
+    }
+}
+
+async function handleLogin() {
+
+  const email =
+    document.getElementById('login-email').value.trim();
+
+  const password =
+    document.getElementById('login-password').value;
+
+  if (!email || !password) {
+    showToast('⚠️', 'Please fill all fields');
+    return;
+  }
+
+  try {
+
+    const response = await fetch('/login', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        email: email,
+        password: password
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+
+      loginUser({
+        name: data.name,
+        email: email
+      });
+
+      showToast(
+        '✅',
+        'Login successful'
+      );
+
+    } else {
+
+      showToast(
+        '❌',
+        data.message
+      );
+
+    }
+
+  } catch (err) {
+
+    console.error(err);
+
+    showToast(
+      '❌',
+      'Server connection failed'
+    );
+  }
+}
+
+async function handleRegister() {
+
+  const name =
+    document.getElementById('reg-name').value.trim();
+
+  const email =
+    document.getElementById('reg-email').value.trim();
+
+  const password =
+    document.getElementById('reg-password').value;
+
+  if (!name || !email || !password) {
+
+    showToast(
+      '⚠️',
+      'Please fill all fields'
+    );
+
+    return;
+  }
+
+  try {
+
+    const response = await fetch('/register', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: name,
+        email: email,
+        password: password
+      })
+    });
+
+    const data = await response.json();
+
+    if (data.success) {
+
+      showToast(
+        '✅',
+        'Registration successful. Please login.'
+      );
+
+    } else {
+
+      showToast(
+        '❌',
+        data.message
+      );
+    }
+
+  } catch (err) {
+
+    console.error(err);
+
+    showToast(
+      '❌',
+      'Server connection failed'
+    );
+  }
+}
+
+function loginUser(user) {
+  state.user = user;
+  document.getElementById('auth-screen').style.display = 'none';
+  document.getElementById('app').style.display = 'block';
+  updateUserUI();
+  renderMoodHistory(); renderMoodCalendar(); renderDashboard(); renderAnalytics();
+  document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-IN', { weekday:'short', day:'numeric', month:'short' });
+  showToast('🌱', `Welcome back, ${user.name.split(' ')[0]}!`);
+}
+
+async function handleLogout() {
+
+  try {
+    await fetch('/logout');
+  } catch(e) {}
+
+  state = {
+    user:null,
+    moods:[],
+    contacts:[],
+    chatHistory:[],
+    streak:0,
+    chatCount:0,
+    darkMode: state.darkMode
+  };
+
+  document.getElementById('app').style.display = 'none';
+  document.getElementById('auth-screen').style.display = 'flex';
+}
+
+function updateUserUI() {
+  if (!state.user) return;
+  const initials = state.user.name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+  document.getElementById('sidebar-avatar').textContent = initials;
+  document.getElementById('sidebar-name').textContent = state.user.name;
+  document.getElementById('welcome-name').textContent = state.user.name.split(' ')[0] + ' 🌿';
+  document.getElementById('profile-avatar').textContent = initials;
+  document.getElementById('profile-name').textContent = state.user.name;
+  document.getElementById('profile-email').textContent = state.user.email;
+  document.getElementById('profile-name-input').value = state.user.name;
+}
+
+function updateProfileName(val) {
+  if (val.trim()) { state.user.name = val.trim(); updateUserUI(); showToast('✅','Name updated'); }
+}
+
+function capitalize(s) { return s.replace(/\b\w/g, c => c.toUpperCase()); }
+
+// ════════════════════════════════════
+//  NAVIGATION
+// ════════════════════════════════════
+function navigate(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelector('[data-page="'+page+'"]')?.classList.add('active');
+  if (page==='analytics') renderAnalytics();
+  if (page==='mood') renderMoodCalendar();
+}
+
+// ════════════════════════════════════
+//  MOOD TRACKER
+// ════════════════════════════════════
+let selectedMood = null;
+
+function selectMood(mood, emoji) {
+  selectedMood = { mood, emoji };
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  document.querySelector(`[data-mood="${mood}"]`).classList.add('selected');
+  document.getElementById('selected-mood-display').textContent = emoji;
+}
+
+function logMood() {
+  if (!selectedMood) { showToast('⚠️','Please select a mood first'); return; }
+  const note = document.getElementById('mood-note').value.trim();
+  const entry = {
+    id: Date.now(),
+    mood: selectedMood.mood,
+    emoji: selectedMood.emoji,
+    note,
+    date: new Date(),
+    score: MOOD_SCORES[selectedMood.mood] || 3,
+  };
+  state.moods.unshift(entry);
+  computeStreak();
+  // TODO: POST /mood/log with entry data
+  renderMoodHistory(); renderMoodCalendar(); renderDashboard(); renderAnalytics();
+  document.getElementById('mood-note').value = '';
+  selectedMood = null;
+  document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
+  document.getElementById('selected-mood-display').textContent = '—';
+  showToast(entry.emoji, `${entry.mood} mood logged!`);
+}
+
+function computeStreak() {
+  if (!state.moods.length) { state.streak = 0; return; }
+  const dates = [...new Set(state.moods.map(m => dateKey(m.date)))].sort().reverse();
+  let streak = 0, d = new Date();
+  for (const dk of dates) {
+    if (dk === dateKey(d)) { streak++; d.setDate(d.getDate()-1); }
+    else if (dk === dateKey(d)) { streak++; d.setDate(d.getDate()-1); }
+    else break;
+  }
+  state.streak = streak;
+}
+
+function dateKey(d) { const dt = new Date(d); return `${dt.getFullYear()}-${dt.getMonth()}-${dt.getDate()}`; }
+
+function renderMoodHistory() {
+  const el = document.getElementById('mood-history-list');
+  if (!state.moods.length) {
+    el.innerHTML = `<div class="empty-state" style="padding:20px 0;"><div class="empty-icon">📝</div><div class="empty-text" style="font-size:13px;">No entries yet</div></div>`;
+    return;
+  }
+  el.innerHTML = state.moods.slice(0,8).map(m => `
+    <div class="mood-history-row">
+      <div class="mood-history-emoji">${m.emoji}</div>
+      <div class="mood-history-info">
+        <div class="mood-history-label">${m.mood}</div>
+        <div class="mood-history-date">${new Date(m.date).toLocaleDateString('en-IN',{weekday:'short',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})}</div>
+        ${m.note ? `<div class="mood-history-note">"${m.note}"</div>` : ''}
+      </div>
+      <div style="font-size:13px;font-weight:600;color:${MOOD_COLORS[m.mood] || 'var(--text2)'};">${m.score}/5</div>
+    </div>
+  `).join('');
+}
+
+function renderMoodCalendar() {
+  const cal = document.getElementById('mood-calendar');
+  const now = new Date();
+  const year = now.getFullYear(), month = now.getMonth();
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month+1, 0).getDate();
+  const dayNames = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+  const moodsByDate = {};
+  state.moods.forEach(m => {
+    const d = new Date(m.date);
+    if (d.getFullYear()===year && d.getMonth()===month) {
+      moodsByDate[d.getDate()] = m.emoji;
+    }
+  });
+  let html = `<div style="font-size:13px;font-weight:600;text-align:center;margin-bottom:8px;color:var(--text2);">${now.toLocaleString('default',{month:'long'})} ${year}</div>`;
+  html += `<div class="calendar-grid">`;
+  dayNames.forEach(d => html += `<div class="cal-day-name">${d}</div>`);
+  for (let i=0; i<firstDay; i++) html += `<div></div>`;
+  for (let d=1; d<=daysInMonth; d++) {
+    const isToday = d===now.getDate();
+    const emoji = moodsByDate[d];
+    html += `<div class="cal-day${emoji?' has-mood':''}${isToday?' today':''}" title="${emoji ? emoji : d}">${emoji || d}</div>`;
+  }
+  html += `</div>`;
+  cal.innerHTML = html;
+}
+
+// ════════════════════════════════════
+//  DASHBOARD
+// ════════════════════════════════════
+function renderDashboard() {
+  document.getElementById('dash-moods').textContent = state.moods.length;
+  document.getElementById('dash-streak').textContent = state.streak;
+  document.getElementById('dash-chats').textContent = state.chatCount;
+  document.getElementById('streak-count').textContent = state.streak;
+  document.getElementById('prof-moods').textContent = state.moods.length;
+  document.getElementById('prof-streak').textContent = state.streak + ' days 🔥';
+  document.getElementById('prof-chats').textContent = state.chatCount;
+  // Weekly wellness score
+  const recent = state.moods.slice(0,7);
+  if (recent.length) {
+    const avg = recent.reduce((a,m)=>a+m.score,0)/recent.length;
+    const score = Math.round((avg/5)*100);
+    document.getElementById('wellness-score').textContent = score;
+    const pct = score + '%';
+    document.getElementById('wellness-ring').style.background = `conic-gradient(var(--green) 0% ${pct}, var(--border) ${pct})`;
+  }
+  // Mood summary
+  if (state.moods.length) {
+    const lastMood = state.moods[0];
+    document.getElementById('mood-summary-content').innerHTML = `
+      <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;">
+        <span style="font-size:48px;">${lastMood.emoji}</span>
+        <div>
+          <div style="font-size:18px;font-weight:600;">${lastMood.mood}</div>
+          <div style="font-size:13px;color:var(--text3);">Most recent mood</div>
+        </div>
+      </div>
+      ${state.moods.length>1?`<div style="font-size:13px;color:var(--text2);">Total: <strong>${state.moods.length}</strong> entries logged</div>`:''}
+    `;
+  }
+  // Recent activity
+  if (state.moods.length) {
+    document.getElementById('recent-activity-list').innerHTML = state.moods.slice(0,4).map(m=>`
+      <div class="activity-item">
+        <div class="activity-icon" style="background:${MOOD_COLORS[m.mood]}20;">${m.emoji}</div>
+        <div class="activity-text">
+          <div class="activity-title">Logged: ${m.mood}</div>
+          <div class="activity-time">${timeAgo(new Date(m.date))}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+}
+
+function timeAgo(date) {
+  const diff = Math.floor((Date.now() - date)/1000);
+  if (diff < 60) return 'Just now';
+  if (diff < 3600) return Math.floor(diff/60) + 'm ago';
+  if (diff < 86400) return Math.floor(diff/3600) + 'h ago';
+  return Math.floor(diff/86400) + 'd ago';
+}
+
+// ════════════════════════════════════
+// CHATBOT - GEMINI FLASK VERSION
+// ════════════════════════════════════
+
+function chatKeydown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) {
+    e.preventDefault();
+    sendMessage();
+  }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+}
+
+async function sendMessage() {
+
+  const input = document.getElementById('chat-input');
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  input.value = '';
+  input.style.height = 'auto';
+
+  appendMessage('user', text);
+
+  state.chatHistory.push({
+    role: 'user',
+    text: text
+  });
+
+  state.chatCount++;
+
+  renderDashboard();
+
+  showTyping();
+
+  try {
+
+    const response = await fetch('/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: text
+      })
+    });
+
+    const data = await response.json();
+
+    hideTyping();
+
+    appendMessage('bot', data.reply);
+
+    state.chatHistory.push({
+      role: 'assistant',
+      text: data.reply
+    });
+
+  } catch (error) {
+
+    hideTyping();
+
+    appendMessage(
+      'bot',
+      '⚠️ Unable to connect to AI server.'
+    );
+
+    console.error(error);
+  }
+}
+
+function appendMessage(role, text) {
+
+  const msgs = document.getElementById('chat-messages');
+
+  const time = new Date().toLocaleTimeString(
+    'en-IN',
+    {
+      hour: '2-digit',
+      minute: '2-digit'
+    }
+  );
+
+  const initials =
+    state.user
+      ? state.user.name.slice(0, 2).toUpperCase()
+      : 'U';
+
+  const div = document.createElement('div');
+
+  div.className = `message ${role}`;
+
+  div.innerHTML = `
+    <div class="msg-avatar">
+      ${role === 'user' ? initials : '🤖'}
+    </div>
+
+    <div>
+      <div class="msg-bubble">
+        ${escapeHtml(text)}
+      </div>
+
+      <div class="msg-time">
+        ${time}
+      </div>
+    </div>
+  `;
+
+  msgs.appendChild(div);
+
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+
+  const msgs = document.getElementById(
+    'chat-messages'
+  );
+
+  const div = document.createElement('div');
+
+  div.className = 'message bot';
+
+  div.id = 'typing-indicator';
+
+  div.innerHTML = `
+    <div class="msg-avatar">🤖</div>
+
+    <div>
+      <div class="msg-bubble typing-indicator">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  `;
+
+  msgs.appendChild(div);
+
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function hideTyping() {
+
+  document
+    .getElementById('typing-indicator')
+    ?.remove();
+}
+
+async function clearChat() {
+
+  try {
+
+    await fetch('/clear_chat', {
+      method: 'POST'
+    });
+
+  } catch (e) {
+    console.log(e);
+  }
+
+  state.chatHistory = [];
+
+  document.getElementById(
+    'chat-messages'
+  ).innerHTML = `
+    <div class="message bot">
+      <div class="msg-avatar">🤖</div>
+      <div>
+        <div class="msg-bubble">
+          Chat cleared. Hi again! 🌱
+          How can I help you today?
+        </div>
+        <div class="msg-time">
+          Now
+        </div>
+      </div>
+    </div>
+  `;
+
+  showToast(
+    '🗑️',
+    'Chat cleared'
+  );
+}
+
+function escapeHtml(text) {
+
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+// ════════════════════════════════════
+//  ACTIVITIES
+// ════════════════════════════════════
+function openActivity(id) {
+  ['meditation','breathing','affirmations','gratitude'].forEach(a => {
+    document.getElementById('activity-'+a).style.display = a===id ? '' : 'none';
+  });
+  if (id==='affirmations') showAffirmation();
+}
+
+// TIMER
+function setDuration(mins, btn) {
+  document.querySelectorAll('.dur-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  timerDuration = mins * 60;
+  timerRemaining = timerDuration;
+  if (timerInterval) { clearInterval(timerInterval); timerInterval = null; timerRunning = false; }
+  updateTimerDisplay();
+  document.getElementById('timer-status').textContent = 'Ready';
+}
+
+function startTimer() {
+  if (timerRunning) return;
+  timerRunning = true;
+  document.getElementById('timer-status').textContent = 'Meditating…';
+  timerInterval = setInterval(() => {
+    timerRemaining--;
+    updateTimerDisplay();
+    const pct = ((timerDuration - timerRemaining) / timerDuration * 100).toFixed(1) + '%';
+    document.getElementById('timer-ring').style.background = `conic-gradient(var(--green) 0% ${pct}, var(--border) ${pct})`;
+    if (timerRemaining <= 0) {
+      clearInterval(timerInterval); timerRunning = false;
+      document.getElementById('timer-status').textContent = '✅ Done!';
+      showToast('🧘','Meditation complete! Great job.');
+      addRecentActivity('meditation');
+    }
+  }, 1000);
+}
+
+function pauseTimer() { clearInterval(timerInterval); timerRunning = false; document.getElementById('timer-status').textContent = 'Paused'; }
+
+function resetTimer() {
+  clearInterval(timerInterval); timerRunning = false; timerRemaining = timerDuration;
+  updateTimerDisplay();
+  document.getElementById('timer-status').textContent = 'Ready';
+  document.getElementById('timer-ring').style.background = `conic-gradient(var(--green) 0%, var(--border) 0%)`;
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerRemaining/60)).padStart(2,'0');
+  const s = String(timerRemaining%60).padStart(2,'0');
+  document.getElementById('timer-display').textContent = `${m}:${s}`;
+}
+
+// BREATHING
+let breathPhase = 0;
+const BREATH_PHASES = [
+  { label:'Inhale…', dur:4000, cls:'inhale' },
+  { label:'Hold…', dur:7000, cls:'' },
+  { label:'Exhale…', dur:8000, cls:'exhale' },
+];
+let breathTimeout = null;
+function startBreathing() {
+  stopBreathing(); breathCycle = 0; breathPhase = 0;
+  runBreathPhase();
+}
+function runBreathPhase() {
+  if (breathCycle >= BREATH_CYCLES) {
+    document.getElementById('breath-instruction').textContent = '✅ Done! Great work.';
+    document.getElementById('breath-circle').className = 'breath-circle';
+    showToast('🌬️','Breathing exercise complete!');
+    addRecentActivity('breathing'); return;
+  }
+  const phase = BREATH_PHASES[breathPhase];
+  document.getElementById('breath-instruction').textContent = phase.label;
+  document.getElementById('breath-count').textContent = `Cycle ${breathCycle+1} / ${BREATH_CYCLES}`;
+  const circle = document.getElementById('breath-circle');
+  circle.className = 'breath-circle ' + phase.cls;
+  breathTimeout = setTimeout(() => {
+    breathPhase++;
+    if (breathPhase >= BREATH_PHASES.length) { breathPhase = 0; breathCycle++; }
+    runBreathPhase();
+  }, phase.dur);
+}
+function stopBreathing() {
+  clearTimeout(breathTimeout);
+  document.getElementById('breath-instruction').textContent = 'Press Start to begin';
+  document.getElementById('breath-circle').className = 'breath-circle';
+  document.getElementById('breath-count').textContent = `Cycle 0 / ${BREATH_CYCLES}`;
+  breathCycle = 0; breathPhase = 0;
+}
+
+// AFFIRMATIONS
+function showAffirmation() {
+  document.getElementById('affirmation-text').textContent = `"${AFFIRMATIONS[affirmIdx % AFFIRMATIONS.length]}"`;
+}
+function nextAffirmation() { affirmIdx++; showAffirmation(); addRecentActivity('affirmation'); }
+
+// GRATITUDE
+function saveGratitude() {
+  const g1 = document.getElementById('g1').value.trim();
+  const g2 = document.getElementById('g2').value.trim();
+  const g3 = document.getElementById('g3').value.trim();
+  if (!g1) { showToast('⚠️','Please write at least one thing!'); return; }
+  // TODO: POST /gratitude with { entries: [g1, g2, g3] }
+  document.getElementById('g1').value = '';
+  document.getElementById('g2').value = '';
+  document.getElementById('g3').value = '';
+  showToast('🙏','Gratitude saved! Beautiful practice.');
+  addRecentActivity('gratitude');
+}
+
+function addRecentActivity(type) {
+  const labels = { meditation:'Meditation session', breathing:'Breathing exercise', affirmation:'Read affirmations', gratitude:'Gratitude journal' };
+  const icons = { meditation:'🧘', breathing:'🌬️', affirmation:'✨', gratitude:'🙏' };
+  const el = document.getElementById('recent-activity-list');
+  const div = document.createElement('div');
+  div.className = 'activity-item';
+  div.innerHTML = `<div class="activity-icon" style="background:rgba(74,140,111,0.12);">${icons[type]}</div><div class="activity-text"><div class="activity-title">${labels[type]}</div><div class="activity-time">Just now</div></div>`;
+  if (el.querySelector('.empty-state')) el.innerHTML = '';
+  el.insertBefore(div, el.firstChild);
+}
+
+// ════════════════════════════════════
+//  ANALYTICS
+// ════════════════════════════════════
+function renderAnalytics() {
+  // Mood frequency
+  const freq = {};
+  state.moods.forEach(m => { freq[m.mood] = (freq[m.mood]||0)+1; });
+  const freqEl = document.getElementById('mood-frequency-chart');
+  if (!state.moods.length) {
+    freqEl.innerHTML = `<div class="empty-state" style="padding:20px 0;"><div class="empty-icon">📊</div><div class="empty-text" style="font-size:13px;">Log moods to see patterns</div></div>`;
+  } else {
+    const maxF = Math.max(...Object.values(freq));
+    freqEl.innerHTML = Object.entries(freq).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([mood,cnt]) => {
+      const emoji = state.moods.find(m=>m.mood===mood)?.emoji || '😐';
+      const pct = Math.round(cnt/maxF*100);
+      return `<div class="mood-freq-item">
+        <div class="mood-freq-emoji">${emoji}</div>
+        <div class="mood-freq-info">
+          <div class="mood-freq-name">${mood}</div>
+          <div class="mood-freq-bar-bg"><div class="mood-freq-bar" style="width:${pct}%;background:${MOOD_COLORS[mood]||'var(--accent)'}"></div></div>
+        </div>
+        <div class="mood-freq-count">${cnt}x</div>
+      </div>`;
+    }).join('');
+  }
+  // Weekly bar chart
+  const days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const now = new Date();
+  const dayScores = days.map((_, i) => {
+    const d = new Date(now); d.setDate(now.getDate() - (now.getDay()||7) + 1 + i);
+    const dayMoods = state.moods.filter(m => { const md = new Date(m.date); return md.toDateString()===d.toDateString(); });
+    return dayMoods.length ? (dayMoods.reduce((a,m)=>a+m.score,0)/dayMoods.length).toFixed(1) : 0;
+  });
+  const maxScore = 5;
+  const bars = document.querySelectorAll('#bar-chart-container .chart-bar');
+  const vals = document.querySelectorAll('#bar-chart-container .chart-bar-val');
+  bars.forEach((bar, i) => {
+    const score = parseFloat(dayScores[i]);
+    const pct = (score / maxScore * 100);
+    bar.style.height = pct+'%';
+    bar.style.minHeight = pct > 0 ? '12px' : '4px';
+    bar.style.background = score >= 4 ? 'var(--green)' : score >= 3 ? 'var(--yellow)' : score > 0 ? 'var(--red)' : 'var(--border)';
+    vals[i].textContent = score > 0 ? dayScores[i] : '—';
+  });
+  // Summary
+  if (state.moods.length) {
+    const avgScore = (state.moods.reduce((a,m)=>a+m.score,0)/state.moods.length).toFixed(1);
+    const best = Object.entries(freq).sort((a,b)=>b[1]-a[1])[0];
+    document.getElementById('analytics-summary').innerHTML = `
+      Average mood score: <strong>${avgScore}/5</strong> &nbsp;·&nbsp;
+      Most frequent: <strong>${best[0]}</strong> (${best[1]}x) &nbsp;·&nbsp;
+      Total entries: <strong>${state.moods.length}</strong>
+    `;
+  }
+}
+
+// ════════════════════════════════════
+//  EMERGENCY CONTACTS
+// ════════════════════════════════════
+function openAddContact() { openModal('add-contact-modal'); }
+
+function addContact() {
+  const name = document.getElementById('contact-name-input').value.trim();
+  const phone = document.getElementById('contact-phone-input').value.trim();
+  if (!name || !phone) { showToast('⚠️','Please fill both fields'); return; }
+  state.contacts.push({ id: Date.now(), name, phone });
+  // TODO: POST /contacts with { name, phone }
+  renderContacts();
+  closeModal('add-contact-modal');
+  document.getElementById('contact-name-input').value = '';
+  document.getElementById('contact-phone-input').value = '';
+  showToast('✅', `${name} added as contact`);
+}
+
+function deleteContact(id) {
+  state.contacts = state.contacts.filter(c => c.id !== id);
+  // TODO: DELETE /contacts/:id
+  renderContacts();
+  showToast('🗑️','Contact removed');
+}
+
+function renderContacts() {
+  const el = document.getElementById('contacts-list');
+  if (!state.contacts.length) {
+    el.innerHTML = `<div class="empty-state" style="padding:20px 0;"><div class="empty-icon">👥</div><div class="empty-text" style="font-size:13px;">No contacts added yet</div></div>`;
+    return;
+  }
+  el.innerHTML = state.contacts.map(c => `
+    <div class="contact-item">
+      <div class="contact-avatar">${c.name.slice(0,2).toUpperCase()}</div>
+      <div class="contact-info">
+        <div class="contact-name">${c.name}</div>
+        <div class="contact-phone">${c.phone}</div>
+      </div>
+      <a href="tel:${c.phone}" class="call-btn" style="margin-right:4px;">📞</a>
+      <button class="delete-btn" onclick="deleteContact(${c.id})">🗑️</button>
+    </div>
+  `).join('');
+}
+
+// ════════════════════════════════════
+//  DARK MODE + EXPORT
+// ════════════════════════════════════
+function toggleDarkMode() {
+  state.darkMode = !state.darkMode;
+  document.documentElement.setAttribute('data-theme', state.darkMode ? 'dark' : 'light');
+  document.getElementById('dark-toggle').classList.toggle('on', state.darkMode);
+  showToast(state.darkMode ? '🌙' : '☀️', state.darkMode ? 'Dark mode on' : 'Light mode on');
+}
+
+function exportPDF() {
+  // TODO: Implement PDF export — call GET /export/pdf to download user's wellness report
+  showToast('📄','PDF export — connect your backend to enable this feature!');
+}
+
+// ════════════════════════════════════
+//  MODALS + TOASTS
+// ════════════════════════════════════
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(overlay => {
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+});
+
+function showToast(icon, message) {
+  const container = document.getElementById('toast-container');
+  const toast = document.createElement('div');
+  toast.className = 'toast';
+  toast.innerHTML = `<span style="font-size:18px;">${icon}</span> <span>${message}</span>`;
+  container.appendChild(toast);
+  setTimeout(() => { toast.style.transition = 'opacity 0.3s'; toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 3000);
+}
+
+// ════════════════════════════════════
+//  INIT
+// ════════════════════════════════════
+document.getElementById('today-date') && (document.getElementById('today-date').textContent = new Date().toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'}));
+updateTimerDisplay();
+</script>
+</body>
+</html>
+
